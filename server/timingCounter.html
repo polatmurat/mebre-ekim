@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+        <div class="bg-cyan-950 h-screen flex flex-col justify-center items-center">
+
+            <div class="w-56 h-56 rounded-full bg-cyan-500 flex justify-center items-center">
+                <h1 id="sayac" class="text-white text-5xl">60</h1>
+            </div>
+
+            <div class="flex space-x-5">
+                <button onclick="baslat()" class="bg-cyan-500 mt-5 px-7 py-2.5 rounded-md text-white cursor-pointer hover:bg-white hover:text-cyan-500 transition duration-300">Başlat</button>
+                <button onclick="durdur()" class="bg-cyan-500 mt-5 px-7 py-2.5 rounded-md text-white cursor-pointer hover:bg-white hover:text-cyan-500 transition duration-300">Durdur</button>
+                <button onclick="sifirla()" class="bg-cyan-500 mt-5 px-7 py-2.5 rounded-md text-white cursor-pointer hover:bg-white hover:text-cyan-500 transition duration-300">Sıfırla</button>
+            </div>
+        </div>
+  
+        
+        <script>
+
+            let saniye = 60;
+            let zamanlayici = null;
+
+            const sayac = document.getElementById("sayac");
+
+        
+
+            function baslat() {
+
+            // başlatılmış bir zamanlayıcı varsa ya da saniye sıfırsa sayacı başlatmaz buna önlem aldık.
+                if(zamanlayici !== null || saniye === 0) {
+                    return;
+                }
+
+
+
+                // normal sayacın başlamasını sağlayan kod
+                zamanlayici = setInterval(function() {
+                    saniye--;
+                    sayac.innerText = saniye;
+
+                    if(saniye === 0) {
+                        clearInterval(zamanlayici);
+                    }
+
+                }, 1000)
+
+            }
+
+            function durdur() {
+                clearInterval(zamanlayici);
+                zamanlayici = null;
+            }
+
+            function sifirla() {
+
+                durdur();
+
+                saniye = 60;
+
+                document.getElementById("sayac").textContent = saniye;
+            }
+
+        </script>
+</body>
+</html>

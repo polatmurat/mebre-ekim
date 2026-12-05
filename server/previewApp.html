@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Application</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        #container {
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+
+        #button {
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container" class="bg-teal-500 h-screen flex justify-center items-center">
+        <div>
+            <div class="bg-cyan-500 px-24 py-12 rounded-lg">
+                <div class="flex justify-center">
+                    <input class="px-5 py-2.5 border rounded-md text-lime-950 w-full" type="text" id="previewImage"
+                        placeholder="Linki Yapıştır...">
+                </div>
+                <br>
+                <div class="flex justify-center">
+                    <button onclick="createPreview()" id="button" class="bg-lime-400 px-4 py-2 mt-2 rounded-md">Preview
+                        Oluştur </button>
+                </div>
+
+            </div>
+
+            <div class="mt-4 flex justify-center">
+                <img class="w-[40%]" id="previewPlaceholder" src="">
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+
+        function createPreview() {
+
+            let imageURL = document.getElementById("previewImage").value;
+
+
+            document.getElementById("previewPlaceholder").src = imageURL;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

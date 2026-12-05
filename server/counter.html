@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .batu {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+
+        .yasin {
+            box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="h-screen bg-lime-400 flex flex-col justify-center items-center">
+        <div class="border-3 batu border-lime-800 w-40 h-40 rounded-full flex justify-center items-center">
+            <p id="counterNumber" class="text-white text-4xl">0</p>
+        </div>
+        <div class="mt-5">
+            <button onclick="incrementCounter()" class="w-20 h-9 border-2 border-lime-800 text-xl text-white hover:bg-lime-800 hover:border-white hover:text-white cursor-pointer transition duration-300 batu">+</button>
+            <button onclick="decrementCounter()" class="w-20 h-9 border-2 border-lime-800 text-xl text-white hover:bg-lime-800 hover:border-white hover:text-white cursor-pointer transition duration-300 yasin">-</button>
+        </div>
+    </div>
+
+
+
+    <script>
+
+
+        const sayacNumarasi = document.getElementById("counterNumber");
+
+        function incrementCounter() {
+            sayacNumarasi.innerText = Number(sayacNumarasi.textContent) + 1;
+        }
+
+
+        function decrementCounter() {
+            sayacNumarasi.innerText = Number(sayacNumarasi.textContent) - 1;
+        }
+
+
+
+    </script>
+</body>
+
+</html>

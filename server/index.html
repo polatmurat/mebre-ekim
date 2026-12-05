@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Creator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="h-screen bg-slate-900 flex justify-center items-center">
+        <div class="bg-slate-950 text-white rounded-sm p-4">
+            <div class="text-center flex justify-center">
+                <input class="border rounded-lg p-5 w-108 h-18" type="text" id="strNames" placeholder="Düz metin olarak isimleri buraya verin..">
+            </div>
+            <div class="mt-4 flex justify-center">
+                <button onclick="convertList()" class="bg-slate-900 px-5 py-2.5 rounded-sm cursor-pointer hover:bg-white hover:text-slate-950 transition duration-300">Listeye Çevir</button>
+            </div>
+            <div class="flex justify-center mt-5">
+                <p id="listShowroom" class="text-xs text-gray-800">Liste burada görünecek..</p>
+            </div>
+        </div>
+    </div>
+
+
+
+<script>
+
+    function convertList() {
+        
+        let names = document.getElementById("strNames");
+
+        let memberList = names.value.split(" ");
+
+        for(let i = 0; i < memberList.length; i++) {
+            memberList[i] = "<li>" + memberList[i] + "</li>";
+        } 
+
+
+
+        let memberListString = "";
+
+        for(let i = 0; i < memberList.length; i++) {
+            memberListString += memberList[i];
+        }
+
+        document.getElementById("listShowroom").innerText = memberListString;
+        document.getElementById("listShowroom").classList.remove("text-xs");
+        document.getElementById("listShowroom").classList.remove("text-gray-800");
+        document.getElementById("listShowroom").classList.add("text-lg");
+        document.getElementById("listShowroom").classList.add("text-white");
+
+
+        
+
+    }
+
+</script>
+</body>
+</html>
